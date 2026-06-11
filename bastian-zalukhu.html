@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bastian Zalukhu — Professional Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1B2A;
+      --slate:   #1E3A5F;
+      --gold:    #C9A84C;
+      --gold-lt: #E8C97A;
+      --white:   #F8F9FA;
+      --muted:   #8FA3B8;
+      --card-bg: #132233;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 5%;
+      background: rgba(13, 27, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .nav-brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(30,58,95,0.55) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-text { position: relative; padding-left: 1.8rem; }
+    .hero-text::before {
+      content: '';
+      position: absolute; left: 0; top: 0.3rem; bottom: 0.3rem;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-title {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.6rem;
+      letter-spacing: 0.02em;
+    }
+    .hero-desc {
+      font-size: 0.95rem;
+      color: #a8bfd4;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+
+    /* ── PHOTO CARD ── */
+    .photo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .photo-frame {
+      position: relative;
+      width: 300px; height: 360px;
+    }
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      top: 14px; right: -14px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(145deg, var(--slate) 0%, #0a2540 100%);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(201,168,76,0.2);
+      overflow: hidden;
+    }
+    .photo-placeholder svg { opacity: 0.3; }
+    .photo-placeholder-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+    .status-badge {
+      position: absolute;
+      bottom: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5.5rem 5%; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { margin-bottom: 3rem; }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .divider {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin-top: 0.8rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--card-bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: #a8bfd4;
+      font-size: 0.97rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.9;
+    }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .info-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+    }
+    .info-label {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      min-width: 80px;
+      padding-top: 0.05rem;
+    }
+    .info-val { color: #c0d3e4; }
+    .info-val a { color: var(--gold-lt); text-decoration: none; }
+    .info-val a:hover { text-decoration: underline; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--navy); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 4px;
+      padding: 1.8rem 1.5rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .skill-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-3px); }
+    .skill-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .skill-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--card-bg); }
+    .timeline { display: flex; flex-direction: column; gap: 2rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 160px;
+      top: 0.7rem; bottom: -2rem;
+      width: 1px;
+      background: rgba(201,168,76,0.15);
+    }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-date {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: right;
+      padding-top: 0.1rem;
+    }
+    .timeline-body { padding-left: 2rem; position: relative; }
+    .timeline-body::before {
+      content: '';
+      position: absolute; left: -4px; top: 0.55rem;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--navy);
+    }
+    .timeline-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+    .timeline-company { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .timeline-desc { font-size: 0.9rem; color: #a8bfd4; line-height: 1.8; }
+    .timeline-desc li { margin-bottom: 0.3rem; padding-left: 1rem; position: relative; }
+    .timeline-desc li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--gold); font-size: 0.75rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--navy); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 4px;
+      padding: 1.8rem;
+    }
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .edu-school { font-size: 0.9rem; color: var(--gold); margin-bottom: 0.3rem; }
+    .edu-year { font-size: 0.8rem; color: var(--muted); }
+    .edu-note { font-size: 0.85rem; color: #a8bfd4; margin-top: 0.7rem; line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--slate); text-align: center; }
+    .contact-intro {
+      color: #a8bfd4;
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+    .contact-cards {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .contact-card {
+      background: rgba(13,27,42,0.5);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 1.5rem 2rem;
+      min-width: 220px;
+      text-align: center;
+    }
+    .contact-card-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .contact-card-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .contact-card-value { font-size: 0.9rem; color: var(--white); }
+    .contact-card-value a { color: inherit; text-decoration: none; }
+    .contact-card-value a:hover { color: var(--gold-lt); }
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.9rem 2.5rem;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .wa-btn:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .photo-wrap { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 120px 1fr; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-item::before { display: none; }
+      .timeline-date { text-align: left; }
+      .timeline-body { padding-left: 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Bastian <span>Zalukhu</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Professional Profile</p>
+      <h1 class="hero-name">Bastian<br>Zalukhu</h1>
+      <p class="hero-title">Fresh Graduate &nbsp;·&nbsp; Siap Berkarir &nbsp;·&nbsp; Medan, Indonesia</p>
+      <p class="hero-desc">
+        Seorang individu yang berdedikasi, berorientasi pada hasil, dan memiliki kemampuan adaptasi tinggi. 
+        Berkomitmen untuk memberikan kontribusi nyata bagi pertumbuhan perusahaan melalui kerja keras dan semangat belajar yang konsisten.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Hubungi Saya</a>
+        <a href="#experience" class="btn-outline">Lihat Pengalaman</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo-frame">
+        <div class="photo-placeholder">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="30" r="18" stroke="#C9A84C" stroke-width="2"/>
+            <path d="M10 70c0-16.569 13.431-30 30-30s30 13.431 30 30" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <img src="Formal.jpeg" alt="Foto Saya" width="305">
+        </div>
+        <div class="status-badge">Open to Work</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Tentang Saya</p>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Hai, perkenalkan nama saya adalah Bastian Zalukhu, saya lulusan Teknik Informatika dari Universitas Mikroksil, Medan. Saya seorang profesional muda yang antusias dalam membangun karir dan memberikan dampak positif di lingkungan kerja. Saya percaya bahwa kerja keras, kejujuran, dan kolaborasi adalah fondasi dari kesuksesan profesional.
+        </p>
+        <p>
+          Dengan latar belakang pendidikan yang kuat dan semangat untuk terus berkembang, saya siap menghadapi tantangan dunia kerja dan berkontribusi secara maksimal bagi tim serta perusahaan yang mempercayai saya.
+        </p>
+        <p>
+          Saya merupakan individu yang komunikatif, cepat belajar, dan memiliki kemampuan berpikir analitis yang baik. Saya juga terbiasa bekerja dalam tim lintas fungsi serta mampu mengelola waktu dengan efisien.
+        </p>
+      </div>
+      <ul class="info-list">
+        <li>
+          <span class="info-label">Nama</span>
+          <span class="info-val">Bastian Zalukhu</span>
+        </li>
+        <li>
+          <span class="info-label">Lokasi</span>
+          <span class="info-val">Medan, Sumatera Utara</span>
+        </li>
+        <li>
+          <span class="info-label">Email</span>
+          <span class="info-val"><a href="mailto:bastianzalukhu01@gmail.com">bastianzalukhu01@gmail.com</a></span>
+        </li>
+        <li>
+          <span class="info-label">WhatsApp</span>
+          <span class="info-val"><a href="https://wa.me/6282294873205" target="_blank">+62 822-9487-3205</a></span>
+        </li>
+        <li>
+          <span class="info-label">Status</span>
+          <span class="info-val">Tersedia untuk peluang kerja baru</span>
+        </li>
+        <li>
+          <span class="info-label">Bahasa</span>
+          <span class="info-val">Bahasa Indonesia, Inggris</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Keahlian</p>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🖥️</div>
+        <h3>Tech Stack</h3>
+        <p>Terampil menggunakan bahasa pemograman yang meningkatkan produktivitas untuk mendukung pembuatan aplikasi website maupun mobile.</p>
+        <div class="skill-tags">
+          <span class="tag">Javascript</span>
+          <span class="tag">Flutter</span>
+          <span class="tag">Tailwind</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>Analisis & Pelaporan</h3>
+        <p>Kemampuan mengolah data, menyusun laporan, dan menginterpretasikan informasi secara akurat untuk mendukung pengambilan keputusan.</p>
+        <div class="skill-tags">
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Data Entry</span>
+          <span class="tag">Reporting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💬</div>
+        <h3>Komunikasi Profesional</h3>
+        <p>Mampu berkomunikasi secara efektif baik lisan maupun tulisan, dalam presentasi, diskusi tim, maupun korespondensi formal.</p>
+        <div class="skill-tags">
+          <span class="tag">Public Speaking</span>
+          <span class="tag">Presentasi</span>
+          <span class="tag">Negosiasi</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <h3>Kerja Tim & Kolaborasi</h3>
+        <p>Pengalaman aktif dalam proyek kelompok, organisasi, dan kegiatan yang membutuhkan koordinasi antar anggota tim.</p>
+        <div class="skill-tags">
+          <span class="tag">Team Player</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Koordinasi</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎯</div>
+        <h3>Manajemen Waktu</h3>
+        <p>Disiplin dalam mengelola prioritas pekerjaan dan memenuhi tenggat waktu dengan hasil yang berkualitas.</p>
+        <div class="skill-tags">
+          <span class="tag">Prioritisasi</span>
+          <span class="tag">Deadline</span>
+          <span class="tag">Perencanaan</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔍</div>
+        <h3>Problem Solving</h3>
+        <p>Kemampuan berpikir kritis dan sistematis dalam mengidentifikasi masalah serta menemukan solusi yang efektif dan efisien.</p>
+        <div class="skill-tags">
+          <span class="tag">Analitis</span>
+          <span class="tag">Kreatif</span>
+          <span class="tag">Adaptif</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Pengalaman</p>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Feb 2024 – Juni 2024</div>
+        <div class="timeline-body">
+          <h3>Studi Independen (IOS & Android Mobile Developer) di PT. MojadiAplikasi Indonesia</h3>
+          <p class="timeline-company">Perusahaan / Instansi · Jakarta, Jakarta Pusat</p>
+          <ul class="timeline-desc">
+            <li>Mengembangkan antarmuka pengguna (User Interface/UI) yang responsif dan ramah pengguna.</li>
+            <li>Membuat aplikasi mobile berbasis Android dan iOS sesuai studi kasus yang diberikan.</li>
+            <li>Mempelajari penggunaan API (Application Programming Interface) untuk pertukaran data antara aplikasi dan server.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2025 – Juli 2025</div>
+        <div class="timeline-body">
+          <h3>Penyusun Proyek Tugas Akhir (Sistem Point of Sale)  </h3>
+          <p class="timeline-company">Universitas / Kampus · Medan</p>
+          <ul class="timeline-desc">
+            <li>Melakukan analisis mendalam terhadap kebutuhan sistem operasional mitra untuk merancang arsitektur aplikasi berbasis situs web yang adaptif</li>
+            <li>Merancang serta mengelola basis data relasional serta memastikan integrasi data transaksi berjalan dengan lancar dan aman</li>
+            <li>Memanfaatkan Microsoft Excel untuk mengolah data mentah menjadi informasi yang siap dipresentasikan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Pendidikan</p>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">S.Kom</div>
+        <div class="edu-school">Universitas Mikroksil</div>
+        <div class="edu-year">2021 – 2025</div>
+        <p class="edu-note">
+          Program Studi: Teknik Informatika. Fokus pada pengembangan kompetensi di bidang Website. 
+          IPK: 3.66 / 4.00 
+        </p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Sekolah Menengah Atas (SMA)</div>
+        <div class="edu-school">SMAN1 · Siborongborong</div>
+        <div class="edu-year">2019 – 2021</div>
+        <p class="edu-note">
+          Jurusan IPA. Aktif dalam kegiatan ekstrakurikuler dan memiliki rekam jejak akademis yang baik.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header" style="text-align:center;">
+      <p class="section-eyebrow">Kontak</p>
+      <h2 class="section-title">Mari Terhubung</h2>
+      <div class="divider" style="margin: 0.8rem auto 0;"></div>
+    </div>
+    <p class="contact-intro">
+      Saya terbuka untuk peluang kerja, diskusi profesional, maupun kolaborasi. 
+      Jangan ragu untuk menghubungi saya melalui salah satu saluran berikut.
+    </p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value">
+          <a href="mailto:bastianzalukhu01@gmail.com">bastianzalukhu01@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📱</div>
+        <div class="contact-card-label">WhatsApp</div>
+        <div class="contact-card-value">
+          <a href="https://wa.me/6282294873205" target="_blank">+62 822-9487-3205</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-label">Lokasi</div>
+        <div class="contact-card-value">Medan, Sumatera Utara</div>
+      </div>
+    </div>
+    <a href="https://wa.me/6282294873205" target="_blank" class="wa-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat via WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 Bastian Zalukhu &nbsp;·&nbsp; Medan, Sumatera Utara &nbsp;·&nbsp; bastianzalukhu01@gmail.com</p>
+</footer>
+
+</body>
+</html>
